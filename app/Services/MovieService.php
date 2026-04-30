@@ -36,4 +36,9 @@ class MovieService
     {
         $this->movieRepository->delete($id);
     }
+
+    public function getAllCategories()
+    {
+        return $this->movieRepository->getAllCategories();
+    }
 }

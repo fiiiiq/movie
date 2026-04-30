@@ -25,7 +25,7 @@
             <td>{{ $movie->tahun }}</td>
             <td>{{ $movie->pemain }}</td>
             <td class="text-nowrap">
-                <a href="/movies/edit/{{ $movie['id'] }}" class="btn btn-warning">Edit</a>
+                <a href="{{ route('movies.edit', $movie->id) }}" class="btn btn-warning">Edit</a>
                 <a href="{{ route('movies.delete', ['id' => $movie->id]) }}" class="btn btn-danger" onclick="return confirm('Apakah Anda yakin ingin menghapus data ini?')">Hapus</a>
             </td>
         </tr>
