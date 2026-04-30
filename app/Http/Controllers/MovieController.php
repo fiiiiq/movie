@@ -16,27 +16,30 @@ class MovieController extends Controller
     public function index()
     {
         $movies = $this->movieService->getAllMovies();
-        return view('movies.index', compact('movies'));
+        return view('homepage', compact('movies'));
     }
 
     public function show(int $id)
     {
         $movie = $this->movieService->findMovieById($id);
-        return view('movies.show', compact('movie'));
+        return view('detail', compact('movie'));
     }
 
     public function create()
     {
-        return view('movies.create');
+        $categories = $this->movieService->getAllCategories();
+        return view('input', compact('categories'));
     }
 
     public function store(Request $request)
     {
         $validatedData = $request->validate([
-            'title'        => 'required|string|max:255',
-            'genre'        => 'required|string',
-            'release_year' => 'required|integer',
-            'description'  => 'nullable|string',
+            'judul'       => 'required|string|max:255',
+            'category_id' => 'required',
+            'sinopsis'    => 'required|string',
+            'tahun'       => 'required|integer',
+            'pemain'      => 'required|string',
+            'foto_sampul' => 'nullable|image',
         ]);
 
         $this->movieService->createMovie($validatedData);
@@ -46,16 +49,19 @@ class MovieController extends Controller
     public function edit(int $id)
     {
         $movie = $this->movieService->findMovieById($id);
-        return view('movies.edit', compact('movie'));
+        $categories = $this->movieService->getAllCategories();
+        return view('form-edit', compact('movie', 'categories'));
     }
 
     public function update(Request $request, int $id)
     {
         $validatedData = $request->validate([
-            'title'        => 'required|string|max:255',
-            'genre'        => 'required|string',
-            'release_year' => 'required|integer',
-            'description'  => 'nullable|string',
+            'judul'       => 'required|string|max:255',
+            'category_id' => 'required',
+            'sinopsis'    => 'required|string',
+            'tahun'       => 'required|integer',
+            'pemain'      => 'required|string',
+            'foto_sampul' => 'nullable|image',
         ]);
 
         $this->movieService->updateMovie($id, $validatedData);
