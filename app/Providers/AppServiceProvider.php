@@ -4,8 +4,6 @@ namespace App\Providers;
 
 use Illuminate\Pagination\Paginator;
 use Illuminate\Support\ServiceProvider;
-
-// ⬇️ TAMBAHKAN INI
 use App\Repositories\Interfaces\MovieRepositoryInterface;
 use App\Repositories\MovieRepository;
 
@@ -16,7 +14,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        // ⬇️ INI BAGIAN PALING PENTING
+
         $this->app->bind(MovieRepositoryInterface::class, MovieRepository::class);
     }
 

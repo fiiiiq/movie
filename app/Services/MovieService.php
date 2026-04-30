@@ -1,23 +1,39 @@
+<?php
 namespace App\Services;
 
 use App\Repositories\Interfaces\MovieRepositoryInterface;
 
 class MovieService
 {
-    protected $movieRepo;
+    protected MovieRepositoryInterface $movieRepository;
 
-    public function __construct(MovieRepositoryInterface $movieRepo)
+    public function __construct(MovieRepositoryInterface $movieRepository)
     {
-        $this->movieRepo = $movieRepo;
+        $this->movieRepository = $movieRepository;
     }
 
     public function getAllMovies()
     {
-        return $this->movieRepo->getAll();
+        return $this->movieRepository->getAll();
     }
 
-    public function createMovie($data)
+    public function findMovieById(int $id)
     {
-        return $this->movieRepo->create($data);
+        return $this->movieRepository->findById($id);
+    }
+
+    public function createMovie(array $data)
+    {
+        return $this->movieRepository->create($data);
+    }
+
+    public function updateMovie(int $id, array $data)
+    {
+        return $this->movieRepository->update($id, $data);
+    }
+
+    public function deleteMovie(int $id): void
+    {
+        $this->movieRepository->delete($id);
     }
 }
